@@ -3,10 +3,22 @@ import pickle
 import pandas as pd
 import requests
 import os
+import gdown
+
+SIM_FILE = "similarity.pkl"
+
+# Download from Google Drive if not present
+if not os.path.exists(SIM_FILE):
+    url = "https://drive.google.com/uc?id=1zYPsZBOwCNLpNLE8ckn4uC050Ta8vg-E"  # replace with your FILE_ID
+    gdown.download(url, SIM_FILE, quiet=False)
+
+# Load the file
+with open(SIM_FILE, "rb") as f:
+    similarity = pickle.load(f)
+
 BASE_DIR = os.path.dirname(__file__)
 
 movies = pickle.load(open(os.path.join(BASE_DIR, "movies.pkl"), "rb"))
-
 
 API_KEY = "bd7bf00"
 def fetch_omdb_poster(movie_title):
@@ -45,7 +57,7 @@ def recommend(movie):
 movies_titles = movies['title'].values
 
 
-similarity = pickle.load(open('similarity.pkl','rb'))
+#similarity = pickle.load(open('similarity.pkl','rb'))
 
 st.title('Movie Recommender System')
 
