@@ -2,6 +2,11 @@ import streamlit as st
 import pickle 
 import pandas as pd
 import requests
+import os
+BASE_DIR = os.path.dirname(__file__)
+
+movies = pickle.load(open(os.path.join(BASE_DIR, "movies.pkl"), "rb"))
+
 
 API_KEY = "bd7bf00"
 def fetch_omdb_poster(movie_title):
@@ -35,8 +40,8 @@ def recommend(movie):
     return recommended_movies, recommended_posters
 
 
+#movies = pickle.load(open('movies.pkl','rb'))
 
-movies = pickle.load(open('movies.pkl','rb'))
 movies_titles = movies['title'].values
 
 
